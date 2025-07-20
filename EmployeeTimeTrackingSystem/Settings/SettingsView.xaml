@@ -1,0 +1,11 @@
+﻿<UserControl x:Class="EmployeeTimeTrackingSystem.Settings.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:EmployeeTimeTrackingSystem.Settings"
+             mc:Ignorable="d" Name="Control">
+    <Grid DataContext="{Binding ElementName=Control, Path=ViewModel}">
+        <Label Content="Settings view"></Label>
+    </Grid>
+</UserControl>

@@ -6,6 +6,7 @@
         xmlns:local="clr-namespace:EmployeeTimeTrackingSystem"
         xmlns:calendar="clr-namespace:EmployeeTimeTrackingSystem.Calendar"
         xmlns:home="clr-namespace:EmployeeTimeTrackingSystem.Home"
+        xmlns:settings="clr-namespace:EmployeeTimeTrackingSystem.Settings"
         mc:Ignorable="d" Name="Control"
         Title="MainWindow" Height="450" Width="800">
     <Grid DataContext="{Binding ElementName=Control, Path=ViewModel}">
@@ -22,6 +23,7 @@
             <StackPanel>
                 <Button Content="Home" Margin="10" Padding="10" Command="{Binding NavigateToHomeViewCommand}"></Button>
                 <Button Content="Calendar" Margin="10" Padding="10" Command="{Binding NavigateToCalendarViewCommand}"></Button>
+                <Button Content="Settings" Margin="10" Padding="10" Command="{Binding NavigateToSettingsViewCommand}"></Button>
             </StackPanel>
         </Border>
 
@@ -29,6 +31,8 @@
             <calendar:CalendarView Visibility="{Binding CalendarViewVisibility, Converter={StaticResource BooleanToVisibilityConverter}}" ViewModel="{Binding CalendarViewModel}" />
 
             <home:HomeView Visibility="{Binding HomeViewVisibility, Converter={StaticResource BooleanToVisibilityConverter}}" ViewModel="{Binding HomeViewModel}" />
+            
+            <settings:SettingsView Visibility="{Binding SettingsViewVisibility, Converter={StaticResource BooleanToVisibilityConverter}}" ViewModel="{Binding SettingsViewModel}" />
         </Grid>
     </Grid>
 </Window>
