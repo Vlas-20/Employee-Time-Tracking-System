@@ -6,6 +6,28 @@
              xmlns:local="clr-namespace:EmployeeTimeTrackingSystem.Home"
              mc:Ignorable="d" Name="Control">
     <Grid DataContext="{Binding ElementName=Control, Path=ViewModel}">
-        <Label Content="Home Page"></Label>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1*" />
+            <RowDefinition Height="9*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Grid.Column="1" BorderBrush="Black" BorderThickness="0 0 0 1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition></ColumnDefinition>
+                    <ColumnDefinition></ColumnDefinition>
+                    <ColumnDefinition></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" Content="Check In" Margin="5" Command="{Binding CheckInCommand}"></Button>
+                <Button Grid.Column="1" Content="Start Break" Margin="5" Command="{Binding StartBreakCommand}"></Button>
+                <Button Grid.Column="2" Content="Check Out" Margin="5" Command="{Binding CheckOutCommand}"></Button>
+            </Grid>
+        </Border>
+        
     </Grid>
 </UserControl>
