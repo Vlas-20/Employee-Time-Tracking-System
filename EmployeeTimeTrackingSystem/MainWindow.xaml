@@ -4,9 +4,31 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:EmployeeTimeTrackingSystem"
-        mc:Ignorable="d"
+        xmlns:calendar="clr-namespace:EmployeeTimeTrackingSystem.Calendar"
+        xmlns:home="clr-namespace:EmployeeTimeTrackingSystem.Home"
+        mc:Ignorable="d" Name="Control"
         Title="MainWindow" Height="450" Width="800">
-    <Grid>
+    <Grid DataContext="{Binding ElementName=Control, Path=ViewModel}">
+        <Grid.Resources>
+            <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"></BooleanToVisibilityConverter>
+        </Grid.Resources>
 
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" BorderBrush="Black" BorderThickness="0 0 1 0">
+            <StackPanel>
+                <Button Content="Home" Margin="10" Padding="10" Command="{Binding NavigateToHomeViewCommand}"></Button>
+                <Button Content="Calendar" Margin="10" Padding="10" Command="{Binding NavigateToCalendarViewCommand}"></Button>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <calendar:CalendarView Visibility="{Binding CalendarViewVisibility, Converter={StaticResource BooleanToVisibilityConverter}}" ViewModel="{Binding CalendarViewModel}" />
+
+            <home:HomeView Visibility="{Binding HomeViewVisibility, Converter={StaticResource BooleanToVisibilityConverter}}" ViewModel="{Binding HomeViewModel}" />
+        </Grid>
     </Grid>
 </Window>
