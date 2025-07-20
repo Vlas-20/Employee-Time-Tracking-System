@@ -1,6 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.Input;
 using EmployeeTimeTrackingSystem.Basics;
 using EmployeeTimeTrackingSystem.Calendar;
+using EmployeeTimeTrackingSystem.Database;
+using EmployeeTimeTrackingSystem.Database.DataModels;
 using EmployeeTimeTrackingSystem.Home;
 
 namespace EmployeeTimeTrackingSystem;
@@ -18,7 +20,10 @@ public class MainViewModel : ViewModelBase
 
     public MainViewModel()
     {
-        HomeViewModel = new HomeViewModel();
+        var dbContext = new CalendarContext();
+        dbContext.Database.EnsureCreated();
+        
+        HomeViewModel = new HomeViewModel(dbContext);
         CalendarViewModel = new CalendarViewModel();
 
         NavigateToHomeViewCommand = new RelayCommand(SetHomeViewVisibility);
