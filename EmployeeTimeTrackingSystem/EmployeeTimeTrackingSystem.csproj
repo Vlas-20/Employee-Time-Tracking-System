@@ -15,10 +15,15 @@
         <PrivateAssets>all</PrivateAssets>
         <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       </PackageReference>
+      <PackageReference Include="protobuf-net.Grpc.ClientFactory" Version="1.2.2" />
     </ItemGroup>
 
     <ItemGroup>
       <Folder Include="Database\Migrations\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\EmployeeTimeTrackingSystem.Contract\EmployeeTimeTrackingSystem.Contract.csproj" />
     </ItemGroup>
 
 </Project>

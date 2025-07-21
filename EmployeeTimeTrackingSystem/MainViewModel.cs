@@ -1,10 +1,12 @@
 ﻿using CommunityToolkit.Mvvm.Input;
 using EmployeeTimeTrackingSystem.Basics;
 using EmployeeTimeTrackingSystem.Calendar;
+using EmployeeTimeTrackingSystem.Contract;
 using EmployeeTimeTrackingSystem.Database;
-using EmployeeTimeTrackingSystem.Database.DataModels;
 using EmployeeTimeTrackingSystem.Home;
 using EmployeeTimeTrackingSystem.Settings;
+using Grpc.Net.Client;
+using ProtoBuf.Grpc.Client;
 
 namespace EmployeeTimeTrackingSystem;
 
@@ -25,11 +27,14 @@ public class MainViewModel : ViewModelBase
     public MainViewModel()
     {
         SettingsViewModel = new SettingsViewModel();
-        
+
+        var channel = GrpcChannel.ForAddress("https://localhost:7432");
+        var timeTrackingClient1 = channel.CreateGrpcService<ITimeTrackingService>();
+
         var dbContext = new CalendarContext();
         dbContext.Database.EnsureCreated();
-        
-        HomeViewModel = new HomeViewModel(dbContext);
+
+        HomeViewModel = new HomeViewModel(timeTrackingClient1);
         CalendarViewModel = new CalendarViewModel();
 
         NavigateToHomeViewCommand = new RelayCommand(SetHomeViewVisibility);
@@ -59,7 +64,7 @@ public class MainViewModel : ViewModelBase
         CalendarViewVisibility = false;
         SettingsViewVisibility = true;
     }
-    
+
     public bool HomeViewVisibility
     {
         get => homeViewVisibility;
@@ -85,7 +90,7 @@ public class MainViewModel : ViewModelBase
             }
         }
     }
-    
+
     public bool SettingsViewVisibility
     {
         get => settingsViewVisibility;

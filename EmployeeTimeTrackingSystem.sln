@@ -2,6 +2,10 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EmployeeTimeTrackingSystem", "EmployeeTimeTrackingSystem\EmployeeTimeTrackingSystem.csproj", "{39CC0AA0-81BB-4AC3-B112-B835D7CAF819}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EmployeeTimeTrackingSystem.Service", "EmployeeTimeTrackingSystem.Service\EmployeeTimeTrackingSystem.Service.csproj", "{98815747-356D-425B-A1D1-11E3BC28A74D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EmployeeTimeTrackingSystem.Contract", "EmployeeTimeTrackingSystem.Contract\EmployeeTimeTrackingSystem.Contract.csproj", "{149E2EB5-5C7E-40E0-AEC8-0FC42F7D0504}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -12,5 +16,13 @@ Global
 		{39CC0AA0-81BB-4AC3-B112-B835D7CAF819}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{39CC0AA0-81BB-4AC3-B112-B835D7CAF819}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{39CC0AA0-81BB-4AC3-B112-B835D7CAF819}.Release|Any CPU.Build.0 = Release|Any CPU
+		{98815747-356D-425B-A1D1-11E3BC28A74D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{98815747-356D-425B-A1D1-11E3BC28A74D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{98815747-356D-425B-A1D1-11E3BC28A74D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{98815747-356D-425B-A1D1-11E3BC28A74D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{149E2EB5-5C7E-40E0-AEC8-0FC42F7D0504}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{149E2EB5-5C7E-40E0-AEC8-0FC42F7D0504}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{149E2EB5-5C7E-40E0-AEC8-0FC42F7D0504}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{149E2EB5-5C7E-40E0-AEC8-0FC42F7D0504}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

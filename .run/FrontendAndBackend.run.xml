@@ -1,0 +1,7 @@
+﻿<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="FrontendAndBackend" type="CompoundRunConfigurationType">
+    <toRun name="Backend" type="LaunchSettings" />
+    <toRun name="Frontend" type="DotNetProject" />
+    <method v="2" />
+  </configuration>
+</component>
