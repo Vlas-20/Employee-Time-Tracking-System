@@ -6,6 +6,6 @@
              xmlns:local="clr-namespace:EmployeeTimeTrackingSystem.Settings"
              mc:Ignorable="d" Name="Control">
     <Grid DataContext="{Binding ElementName=Control, Path=ViewModel}">
-        <Label Content="Settings view"></Label>
+        <!--ToDo: Needed settings: db path, name, surname, email, display of employeeid-->
     </Grid>
 </UserControl>
