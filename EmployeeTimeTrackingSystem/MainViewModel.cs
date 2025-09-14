@@ -4,6 +4,7 @@ using EmployeeTimeTrackingSystem.Calendar;
 using EmployeeTimeTrackingSystem.Contract;
 using EmployeeTimeTrackingSystem.Database;
 using EmployeeTimeTrackingSystem.Home;
+using EmployeeTimeTrackingSystem.Management;
 using EmployeeTimeTrackingSystem.Settings;
 using Grpc.Net.Client;
 using ProtoBuf.Grpc.Client;
@@ -15,14 +16,17 @@ public class MainViewModel : ViewModelBase
     private bool homeViewVisibility;
     private bool calendarViewVisibility;
     private bool settingsViewVisibility;
+    private bool managementViewVisibility;
 
     public CalendarViewModel CalendarViewModel { get; set; }
     public HomeViewModel HomeViewModel { get; set; }
     public SettingsViewModel SettingsViewModel { get; set; }
+    public ManagementViewModel ManagementViewModel { get; set; }
 
     public RelayCommand NavigateToHomeViewCommand { get; }
     public RelayCommand NavigateToCalendarViewCommand { get; }
     public RelayCommand NavigateToSettingsViewCommand { get; }
+    public RelayCommand NavigateToManagementViewCommand { get; }
 
     public MainViewModel()
     {
@@ -30,16 +34,19 @@ public class MainViewModel : ViewModelBase
 
         var channel = GrpcChannel.ForAddress("https://localhost:7432");
         var timeTrackingClient1 = channel.CreateGrpcService<ITimeTrackingService>();
+        var userManagementClient = channel.CreateGrpcService<IUserManagementService>();
 
         var dbContext = new CalendarContext();
         dbContext.Database.EnsureCreated();
 
         HomeViewModel = new HomeViewModel(timeTrackingClient1);
         CalendarViewModel = new CalendarViewModel();
+        ManagementViewModel = new ManagementViewModel(userManagementClient);
 
         NavigateToHomeViewCommand = new RelayCommand(SetHomeViewVisibility);
         NavigateToCalendarViewCommand = new RelayCommand(SetCalendarViewVisibility);
         NavigateToSettingsViewCommand = new RelayCommand(SetSettingsViewVisibility);
+        NavigateToManagementViewCommand = new RelayCommand(SetManagementViewVisibility);
 
         SetHomeViewVisibility();
     }
@@ -48,6 +55,7 @@ public class MainViewModel : ViewModelBase
     {
         CalendarViewVisibility = false;
         SettingsViewVisibility = false;
+        ManagementViewVisibility = false;
         HomeViewVisibility = true;
     }
 
@@ -55,6 +63,7 @@ public class MainViewModel : ViewModelBase
     {
         HomeViewVisibility = false;
         SettingsViewVisibility = false;
+        ManagementViewVisibility = false;
         CalendarViewVisibility = true;
     }
 
@@ -62,9 +71,18 @@ public class MainViewModel : ViewModelBase
     {
         HomeViewVisibility = false;
         CalendarViewVisibility = false;
+        ManagementViewVisibility = false;
         SettingsViewVisibility = true;
     }
 
+    private void SetManagementViewVisibility()
+    {
+        HomeViewVisibility = false;
+        CalendarViewVisibility = false;
+        SettingsViewVisibility = false;
+        ManagementViewVisibility = true;
+    }
+    
     public bool HomeViewVisibility
     {
         get => homeViewVisibility;
@@ -99,6 +117,19 @@ public class MainViewModel : ViewModelBase
             if (value != settingsViewVisibility)
             {
                 settingsViewVisibility = value;
+                OnPropertyChanged();
+            }
+        }
+    }
+    
+    public bool ManagementViewVisibility
+    {
+        get => managementViewVisibility;
+        set
+        {
+            if (value != managementViewVisibility)
+            {
+                managementViewVisibility = value;
                 OnPropertyChanged();
             }
         }
