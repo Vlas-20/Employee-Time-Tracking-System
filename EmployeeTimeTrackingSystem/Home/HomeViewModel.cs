@@ -32,18 +32,39 @@ public class HomeViewModel : ViewModelBase
         }
         catch (Exception e)
         {
-            //ToDo: Add logging
             Console.WriteLine(e.Message);
         }
     }
 
-    private void StartBreak()
+    private async void StartBreak()
     {
-        throw new NotImplementedException();
+        try
+        {
+            await timeTrackingClient.CheckBreak(new SendTimeRequest()
+            {
+                EmployeeId = new Guid("6DDBA5C2-0534-40FF-A908-0EB63527B981"),
+                Time = DateTime.Now
+            });
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e.Message);
+        }
     }
 
-    private void CheckOut()
+    private async void CheckOut()
     {
-        throw new NotImplementedException();
+        try
+        {
+            await timeTrackingClient.CheckOut(new SendTimeRequest()
+            {
+                EmployeeId = new Guid("6DDBA5C2-0534-40FF-A908-0EB63527B981"),
+                Time = DateTime.Now
+            });
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e.Message);
+        }
     }
 }
