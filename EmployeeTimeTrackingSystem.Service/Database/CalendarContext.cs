@@ -1,8 +1,7 @@
-﻿using System.IO;
-using EmployeeTimeTrackingSystem.Database.DataModels;
+﻿using EmployeeTimeTrackingSystem.Service.Database.DataModels;
 using Microsoft.EntityFrameworkCore;
 
-namespace EmployeeTimeTrackingSystem.Database;
+namespace EmployeeTimeTrackingSystem.Service.Database;
 
 public class CalendarContext : DbContext
 {
@@ -16,7 +15,7 @@ public class CalendarContext : DbContext
     public CalendarContext()
     {
         //ToDo: Change to dynamic path
-        dbPath = @"C:\Repos\EmployeeTimeTrackingSystem\EmployeeTimeTrackingSystem\bin\Debug\net8.0-windows\EmployeeTimeTrackingSystem.db";
+        dbPath = @"C:\Repos\EmployeeTimeTrackingSystem.db";
     }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)

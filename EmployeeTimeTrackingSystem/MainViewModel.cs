@@ -2,7 +2,6 @@
 using EmployeeTimeTrackingSystem.Basics;
 using EmployeeTimeTrackingSystem.Calendar;
 using EmployeeTimeTrackingSystem.Contract;
-using EmployeeTimeTrackingSystem.Database;
 using EmployeeTimeTrackingSystem.Home;
 using EmployeeTimeTrackingSystem.Management;
 using EmployeeTimeTrackingSystem.Settings;
@@ -35,9 +34,6 @@ public class MainViewModel : ViewModelBase
         var channel = GrpcChannel.ForAddress("https://localhost:7432");
         var timeTrackingClient1 = channel.CreateGrpcService<ITimeTrackingService>();
         var userManagementClient = channel.CreateGrpcService<IUserManagementService>();
-
-        var dbContext = new CalendarContext();
-        dbContext.Database.EnsureCreated();
 
         HomeViewModel = new HomeViewModel(timeTrackingClient1);
         CalendarViewModel = new CalendarViewModel();

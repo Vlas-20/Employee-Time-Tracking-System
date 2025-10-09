@@ -1,6 +1,4 @@
-﻿using System.Security.AccessControl;
-
-namespace EmployeeTimeTrackingSystem.Database.DataModels;
+﻿namespace EmployeeTimeTrackingSystem.Service.Database.DataModels;
 
 public class Month
 {

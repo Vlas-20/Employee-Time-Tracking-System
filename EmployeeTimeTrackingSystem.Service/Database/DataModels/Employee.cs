@@ -1,4 +1,4 @@
-﻿namespace EmployeeTimeTrackingSystem.Database.DataModels;
+﻿namespace EmployeeTimeTrackingSystem.Service.Database.DataModels;
 
 public class Employee
 {
